@@ -1,0 +1,101 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Fitness Tracker Login Details API",
+    "version": "1.0.0",
+    "description": "API to retrieve details of the user currently logged in."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3001",
+      "description": "Local development server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "basicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    },
+    "schemas": {
+      "UserLoginDetails": {
+        "type": "object",
+        "required": ["userId", "username", "loginTime", "loginLocation"],
+        "properties": {
+          "userId": {
+            "type": "string",
+            "example": "U-1001"
+          },
+          "username": {
+            "type": "string",
+            "example": "admin"
+          },
+          "loginTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-15T09:21:30.000Z"
+          },
+          "loginLocation": {
+            "type": "string",
+            "example": "203.0.113.10"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["message"],
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/user-login-details": {
+      "get": {
+        "summary": "Get logged-in user details",
+        "description": "Returns user id, username, login time, and location for the authenticated user.",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserLoginDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "summary": "Get OpenAPI specification",
+        "responses": {
+          "200": {
+            "description": "OpenAPI spec document"
+          }
+        }
+      }
+    }
+  }
+}

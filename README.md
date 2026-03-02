@@ -92,3 +92,24 @@ import { appReducer } from './app.reducer';
 })
 ```
 4. Use it in actual code
+
+## Basic Auth Login Details API
+A lightweight Node.js API server is included to expose user login details.
+
+### Run the API server
+```bash
+npm run start:api
+```
+
+Defaults:
+- `API_PORT=3001`
+- `BASIC_AUTH_USERNAME=admin`
+- `BASIC_AUTH_PASSWORD=admin123`
+
+### Endpoints
+- `GET /openapi.json` -> OpenAPI 3.0 spec
+- `GET /api/user-login-details` -> Requires Basic Auth and returns:
+  - `userId`
+  - `username`
+  - `loginTime`
+  - `loginLocation`
